@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMAA 2026 — The Festival of Divine Music</title>
+<meta name="description" content="Two Days of Sufi Music, Poetry & Culture. 12–13 October 2026, Chandigarh, India. Featuring the Nusrat Fateh Ali Khan Tribute Concert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C8953A;
+  --gold-light: #E8C478;
+  --gold-pale: #F5E8C8;
+  --gold-dim: rgba(200,149,58,0.22);
+  --rust: #7B3F1E;
+  --bg: #080503;
+  --bg-card: #100901;
+  --bg-mid: #180E05;
+  --text: #F0E3C6;
+  --muted: #9A8260;
+  --border: rgba(200,149,58,0.2);
+  --border-strong: rgba(200,149,58,0.45);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'EB Garamond',Georgia,serif;
+  font-size:18px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.9rem 5%;
+  background:rgba(8,5,3,0.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.15rem;
+  color:var(--gold-light);
+  letter-spacing:0.25em;
+  line-height:1;
+}
+.nav-brand small{
+  display:block;
+  font-family:'Cinzel',serif;
+  font-size:0.52rem;
+  letter-spacing:0.35em;
+  color:var(--muted);
+  margin-top:0.2rem;
+  text-transform:uppercase;
+}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{
+  font-family:'Cinzel',serif;font-size:0.64rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color 0.25s;
+}
+.nav-links a:hover{color:var(--gold-light)}
+.btn{
+  display:inline-block;font-family:'Cinzel',serif;
+  font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;border:none;
+  padding:0.75rem 1.8rem;transition:all 0.3s;
+}
+.btn-gold{background:var(--gold);color:#080503;font-weight:700}
+.btn-gold:hover{background:var(--gold-light);box-shadow:0 6px 28px rgba(200,149,58,0.35);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--gold-light);border:1px solid var(--border-strong)}
+.btn-outline:hover{background:rgba(200,149,58,0.08);transform:translateY(-2px)}
+
+/* ─── HERO ─── */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:9rem 5% 5rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 70%, rgba(123,63,30,0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 85%, rgba(200,149,58,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 80% 15%, rgba(200,149,58,0.05) 0%, transparent 55%);
+}
+/* Islamic geometric SVG bg */
+.hero-pattern{
+  position:absolute;inset:0;opacity:0.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23C8953A' stroke-width='0.6'%3E%3Cpolygon points='40,4 76,22 76,58 40,76 4,58 4,22'/%3E%3Cpolygon points='40,14 66,27 66,53 40,66 14,53 14,27'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:80px 80px;
+}
+/* Top gold hairline */
+#hero::before{
+  content:'';position:absolute;top:0;left:10%;right:10%;
+  height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+.samaa-wordmark{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(4.5rem,12vw,9rem);
+  font-weight:900;
+  letter-spacing:0.22em;
+  line-height:1;
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--gold);
+  position:relative;
+  margin-bottom:0.15em;
+}
+.samaa-wordmark::after{
+  content:'SAMAA';
+  position:absolute;inset:0;
+  color:var(--gold);
+  opacity:0.12;
+  filter:blur(18px);
+  -webkit-text-stroke:0;
+}
+.hero-year{
+  font-family:'Cinzel',serif;
+  font-size:clamp(1rem,2vw,1.5rem);
+  letter-spacing:0.6em;
+  color:var(--gold);
+  margin-bottom:1.2rem;
+}
+.hero-tagline-main{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(0.9rem,2vw,1.3rem);
+  color:var(--text);
+  letter-spacing:0.1em;
+  margin-bottom:0.5rem;
+}
+.hero-tagline-desc{
+  font-family:'EB Garamond',serif;
+  font-style:italic;
+  font-size:clamp(1rem,1.6vw,1.25rem);
+  color:var(--muted);
+  max-width:560px;
+  margin:0 auto 0.5rem;
+}
+.hero-date-badge{
+  display:inline-flex;
+  align-items:center;gap:1.2rem;
+  font-family:'Cinzel',serif;
+  font-size:0.75rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  border:1px solid var(--border-strong);
+  padding:0.65rem 2rem;
+  margin:1.5rem 0 2.2rem;
+}
+.hero-date-badge::before,.hero-date-badge::after{
+  content:'◈';color:var(--gold);font-size:0.6rem;
+}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+/* Nusrat tribute band */
+.tribute-band{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:1.4rem 2.5rem;
+  background:rgba(200,149,58,0.04);
+  max-width:680px;
+  margin:0 auto 3rem;
+}
+.tribute-band .eye{
+  font-family:'Cinzel',serif;font-size:0.6rem;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:0.4rem;
+}
+.tribute-band h2{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(0.9rem,1.8vw,1.2rem);
+  color:var(--gold-light);
+  margin-bottom:0.3rem;
+}
+.tribute-band p{
+  font-size:0.9rem;font-style:italic;color:var(--muted);
+}
+.trust-strip{
+  display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;
+  font-family:'Cinzel',serif;font-size:0.62rem;
+  letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);
+}
+.trust-strip strong{color:var(--gold-light)}
+.trust-strip .dot{color:var(--gold);opacity:0.5}
+
+/* ─── COUNTDOWN ─── */
+#countdown{
+  background:var(--bg-card);
+  border-bottom:1px solid var(--border);
+  padding:2.5rem 5%;
+  text-align:center;
+}
+.cd-label{
+  font-family:'Cinzel',serif;font-size:0.62rem;
+  letter-spacing:0.38em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.5rem;
+}
+.cd-grid{display:flex;justify-content:center;gap:0;flex-wrap:wrap}
+.cd-unit{
+  text-align:center;
+  padding:0 2.5rem;
+  position:relative;
+}
+.cd-unit+.cd-unit::before{
+  content:':';
+  position:absolute;left:-0.1rem;top:50%;transform:translateY(-65%);
+  font-family:'Cinzel Decorative',serif;
+  font-size:2rem;color:var(--border-strong);
+}
+.cd-num{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(2.5rem,6vw,4rem);
+  color:var(--gold);display:block;line-height:1;
+}
+.cd-lbl{
+  font-family:'Cinzel',serif;font-size:0.58rem;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--muted);display:block;margin-top:0.4rem;
+}
+
+/* ─── ORNAMENT ─── */
+.orn{
+  display:flex;align-items:center;gap:1.2rem;
+  margin:2.5rem auto;max-width:500px;
+  color:var(--gold);font-size:0.8rem;letter-spacing:0.5em;
+  justify-content:center;
+}
+.orn::before,.orn::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+
+/* ─── COMMON SECTION ─── */
+.sec{padding:5.5rem 5%;max-width:1200px;margin:0 auto}
+.sec.wide{max-width:none;padding:5.5rem 5%}
+.eye{
+  font-family:'Cinzel',serif;font-size:0.62rem;
+  letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--gold);display:block;margin-bottom:0.7rem;
+}
+.sec-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.5rem,3.5vw,2.5rem);
+  color:var(--text);line-height:1.15;margin-bottom:0.8rem;
+}
+.sec-sub{
+  font-size:1.05rem;font-style:italic;color:var(--muted);
+  max-width:680px;margin-bottom:3rem;
+}
+
+/* ─── NARRATIVE ─── */
+#narrative{text-align:center}
+.soul-quote{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.6rem,4vw,3rem);
+  color:var(--gold);
+  letter-spacing:0.08em;
+  line-height:1.25;
+  margin:1rem auto 0.5rem;
+  max-width:700px;
+}
+.soul-sub{
+  font-size:1rem;font-style:italic;color:var(--muted);
+  letter-spacing:0.05em;margin-bottom:2rem;
+}
+.narrative-body{
+  font-size:clamp(1rem,1.5vw,1.2rem);color:var(--muted);
+  max-width:680px;margin:0 auto 2rem;
+}
+.pillars{
+  display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;margin-top:2rem;
+}
+.pillar{
+  font-family:'Cinzel',serif;font-size:0.78rem;
+  letter-spacing:0.15em;color:var(--gold-light);
+  text-transform:uppercase;position:relative;padding-bottom:0.6rem;
+}
+.pillar::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:24px;height:1px;background:var(--gold);
+}
+
+/* ─── EXPERIENCES ─── */
+#experiences{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:none}
+.exp-inner{max-width:1100px;margin:0 auto}
+.exp-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:1.2rem;margin-top:1rem;
+}
+.exp-card{
+  border:1px solid var(--border);
+  padding:1.5rem 1.4rem;
+  background:var(--bg-mid);
+  position:relative;
+  transition:border-color 0.3s,transform 0.3s;
+}
+.exp-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.exp-card:hover{border-color:var(--border-strong);transform:translateY(-3px)}
+.exp-card:hover::after{opacity:1}
+.exp-icon{font-size:1.4rem;margin-bottom:0.7rem;display:block;filter:grayscale(0.2)}
+.exp-name{
+  font-family:'Cinzel',serif;font-size:0.78rem;
+  letter-spacing:0.1em;color:var(--text);margin-bottom:0.3rem;
+}
+.exp-desc{font-size:0.85rem;font-style:italic;color:var(--muted)}
+
+/* ─── DAYS ─── */
+#programme{text-align:center}
+.days-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;max-width:960px;margin:0 auto}
+.day-card{
+  border:1px solid var(--border);padding:2.5rem;
+  background:var(--bg-mid);position:relative;text-align:left;
+}
+.day-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+.day-tag{
+  font-family:'Cinzel',serif;font-size:0.58rem;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--border);
+  display:inline-block;padding:0.28rem 0.7rem;margin-bottom:0.8rem;
+}
+.day-name{
+  font-family:'Cinzel Decorative',serif;font-size:1.15rem;
+  color:var(--text);margin-bottom:0.2rem;
+}
+.day-sub{font-size:0.88rem;font-style:italic;color:var(--muted);margin-bottom:1.5rem}
+.ev-list{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
+.ev-list li{display:flex;align-items:flex-start;gap:0.7rem;font-size:0.92rem;color:var(--muted)}
+.ev-list li::before{content:'◈';color:var(--gold);font-size:0.6rem;flex-shrink:0;margin-top:0.38rem}
+
+/* ─── ROADMAP ─── */
+#roadmap{text-align:center;background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:none}
+.roadmap-inner{max-width:960px;margin:0 auto}
+.road-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
+.road-step{
+  padding:2.2rem 1.5rem;border-right:1px solid var(--border);
+  text-align:center;position:relative;
+}
+.road-step:last-child{border-right:none}
+.road-year{
+  font-family:'Cinzel Decorative',serif;font-size:1.6rem;
+  color:var(--gold);margin-bottom:0.4rem;display:block;
+}
+.road-year.current{color:var(--gold-light);font-size:2rem}
+.road-tag{
+  font-family:'Cinzel',serif;font-size:0.58rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:0.5rem;
+}
+.road-title{
+  font-family:'Cinzel',serif;font-size:0.82rem;
+  letter-spacing:0.06em;color:var(--text);line-height:1.4;
+}
+.road-step.active::before{
+  content:'';position:absolute;top:0;left:20%;right:20%;
+  height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+.road-step.active .road-tag{color:var(--gold)}
+
+/* ─── SPONSORSHIP ─── */
+#sponsorship{text-align:center}
+.tier-row{display:flex;flex-wrap:wrap;justify-content:center;gap:0.7rem;margin:2rem 0}
+.tier{
+  font-family:'Cinzel',serif;font-size:0.65rem;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:0.55rem 1.3rem;border:1px solid var(--border);
+  color:var(--muted);transition:all 0.25s;
+}
+.tier.top{border-color:var(--border-strong);color:var(--gold-light);background:rgba(200,149,58,0.06)}
+.ben-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:1.5rem;max-width:900px;margin:2rem auto;text-align:left;
+}
+.ben{display:flex;gap:0.8rem;align-items:flex-start}
+.ben-dot{color:var(--gold);flex-shrink:0;margin-top:0.28rem;font-size:0.8rem}
+.ben strong{
+  font-family:'Cinzel',serif;font-size:0.72rem;
+  letter-spacing:0.07em;color:var(--text);
+  display:block;margin-bottom:0.15rem;
+}
+.ben p{font-size:0.88rem;color:var(--muted)}
+
+/* ─── TICKETS ─── */
+#tickets{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:none;text-align:center}
+.wl-form{max-width:540px;margin:2rem auto 0;display:flex;flex-direction:column;gap:0.9rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem}
+.fi{
+  background:rgba(240,227,198,0.04);
+  border:1px solid var(--border);
+  padding:0.8rem 1.1rem;
+  color:var(--text);
+  font-family:'EB Garamond',serif;font-size:1rem;
+  outline:none;transition:border-color 0.3s;width:100%;
+}
+.fi::placeholder{color:var(--muted);opacity:0.65}
+.fi:focus{border-color:var(--border-strong)}
+.form-note{font-size:0.8rem;color:var(--muted);font-style:italic}
+.form-ok{
+  display:none;
+  font-family:'Cinzel',serif;font-size:0.82rem;letter-spacing:0.12em;
+  color:var(--gold);border:1px solid var(--border);padding:1.5rem;margin-top:0.5rem;
+}
+.whatsapp-cta{
+  margin-top:2rem;
+  font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--muted);
+}
+.whatsapp-cta a{color:var(--gold-light);text-decoration:none}
+
+/* ─── SOCIAL PROOF / HASHTAGS ─── */
+#social{text-align:center}
+.hashtag-row{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:0.8rem;margin:2rem 0;
+}
+.ht{
+  font-family:'Cinzel',serif;font-size:0.68rem;
+  letter-spacing:0.1em;color:var(--muted);
+  border:1px solid var(--border);padding:0.4rem 1rem;
+  transition:all 0.25s;cursor:pointer;
+}
+.ht:hover{color:var(--gold-light);border-color:var(--border-strong)}
+.partner-box{
+  border:1px dashed var(--border);
+  display:inline-block;
+  padding:0.5rem 1.5rem;
+  font-family:'Cinzel',serif;font-size:0.65rem;
+  letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);
+  margin:0.4rem;
+}
+
+/* ─── FAQ ─── */
+#faq{max-width:800px}
+.faq-item{border-bottom:1px solid var(--border);padding:1.4rem 0}
+.fq{
+  font-family:'Cinzel',serif;font-size:0.88rem;
+  letter-spacing:0.05em;color:var(--text);
+  display:flex;justify-content:space-between;align-items:center;
+  gap:1rem;cursor:pointer;
+}
+.fq::after{content:'◈';color:var(--gold);font-size:0.62rem;flex-shrink:0}
+.fa{font-size:0.92rem;font-style:italic;color:var(--muted);margin-top:0.6rem}
+
+/* ─── ORGANIZER ─── */
+#organizer{text-align:center}
+.org-row{display:flex;flex-wrap:wrap;justify-content:center;gap:5rem;align-items:flex-start;margin-top:2.5rem}
+.org-item{text-align:center}
+.org-logo{
+  width:130px;height:130px;border-radius:50%;
+  object-fit:cover;border:2px solid rgba(200,149,58,0.35);
+  display:block;margin:0 auto 1rem;
+}
+.org-name{
+  font-family:'Cinzel Decorative',serif;font-size:1rem;
+  color:var(--text);margin-bottom:0.25rem;
+}
+.org-role{font-size:0.82rem;font-style:italic;color:var(--muted)}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--bg-card);
+  border-top:1px solid var(--border);
+  padding:4rem 5% 2rem;
+  text-align:center;
+}
+.ft-samaa{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  color:transparent;-webkit-text-stroke:1px var(--gold);
+  letter-spacing:0.3em;margin-bottom:0.3rem;
+}
+.ft-sub{
+  font-family:'Cinzel',serif;font-size:0.62rem;
+  letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;
+}
+.ft-date{
+  font-family:'Cinzel',serif;font-size:0.72rem;
+  letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;
+}
+.ft-social{display:flex;justify-content:center;gap:2rem;margin-bottom:2rem;flex-wrap:wrap}
+.ft-social a{
+  font-family:'Cinzel',serif;font-size:0.62rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color 0.25s;
+}
+.ft-social a:hover{color:var(--gold-light)}
+.ft-contact{font-size:0.9rem;color:var(--muted);margin-bottom:2rem}
+.ft-contact a{color:var(--gold);text-decoration:none}
+.ft-legal{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem;
+  font-family:'Cinzel',serif;font-size:0.6rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+  border-top:1px solid var(--border);padding-top:1.5rem;margin-top:1.5rem;
+  color:var(--muted);
+}
+.ft-legal a{color:var(--muted);text-decoration:none}
+.ft-legal a:hover{color:var(--gold)}
+.ft-copy{
+  font-family:'Cinzel',serif;font-size:0.65rem;
+  letter-spacing:0.1em;color:rgba(154,130,96,0.4);margin-top:1.2rem;
+}
+
+/* ─── STICKY MOBILE ─── */
+.sticky-mob{display:none}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .days-grid{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .road-grid{grid-template-columns:1fr 1fr}
+  .road-step{border-right:none;border-bottom:1px solid var(--border)}
+  .road-step:last-child{border-bottom:none}
+  .sticky-mob{
+    display:block;position:fixed;bottom:0;left:0;right:0;z-index:199;
+    padding:0.8rem 1rem;background:rgba(8,5,3,0.97);
+    border-top:1px solid var(--border);text-align:center;
+  }
+  .sticky-mob .btn{width:100%;max-width:400px}
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.anim{opacity:0}
+.anim.in{animation:fadeUp 0.75s ease forwards}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    SAMAA
+    <small>The Festival of Divine Music</small>
+  </div>
+  <div class="nav-links">
+    <a href="#programme">Programme</a>
+    <a href="#roadmap">Vision</a>
+    <a href="#sponsorship">Partner</a>
+    <a href="#tickets">Tickets</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#tickets" class="btn btn-gold">Join Waitlist</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+
+  <p class="hero-year anim">2 0 2 6</p>
+  <div class="samaa-wordmark anim" style="animation-delay:0.1s">SAMAA</div>
+  <p class="hero-tagline-main anim" style="animation-delay:0.2s">The Festival of Divine Music</p>
+  <p class="hero-tagline-desc anim" style="animation-delay:0.28s">
+    Two Days of Sufi Music, Poetry & Culture
+  </p>
+  <div class="hero-date-badge anim" style="animation-delay:0.36s">
+    12 – 13 October 2026 &nbsp;|&nbsp; Chandigarh, India
+  </div>
+  <div class="hero-ctas anim" style="animation-delay:0.44s">
+    <a href="#tickets" class="btn btn-gold">Join the Waitlist</a>
+    <a href="#sponsorship" class="btn btn-outline">Become a Sponsor</a>
+  </div>
+
+  <div class="tribute-band anim" style="animation-delay:0.54s">
+    <p class="eye">Featuring</p>
+    <h2>Nusrat Fateh Ali Khan Tribute Concert</h2>
+    <p>A grand musical tribute honoring one of the most influential voices in the history of Qawwali.</p>
+  </div>
+
+  <div class="trust-strip anim" style="animation-delay:0.62s">
+    <span>Presented by <strong>Mehfil-e-Sahib</strong></span>
+    <span class="dot">◈</span>
+    <span>Organised by <strong>EvoEvents Studio</strong></span>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<div id="countdown">
+  <p class="cd-label">Festival Begins In</p>
+  <div class="cd-grid">
+    <div class="cd-unit"><span class="cd-num" id="cd-d">121</span><span class="cd-lbl">Days</span></div>
+    <div class="cd-unit"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl">Hours</span></div>
+    <div class="cd-unit"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl">Minutes</span></div>
+    <div class="cd-unit"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl">Seconds</span></div>
+  </div>
+</div>
+
+<!-- NARRATIVE -->
+<section id="narrative" class="sec" style="text-align:center">
+  <span class="eye" style="text-align:center;display:block">The Vision</span>
+  <div class="soul-quote">"Two Days. Infinite Soul."</div>
+  <p class="soul-sub">Official Tagline — SAMAA 2026</p>
+  <p class="narrative-body">
+    SAMAA is envisioned as India's premier festival celebrating Sufi music, poetry, culture, and spiritual artistry. Experience soulful ghazals, live poetry, and a grand Qawwali tribute that brings together artists, storytellers, musicians, and audiences from across India — and beyond.
+  </p>
+  <div class="orn">✦ ✦ ✦</div>
+  <div class="pillars">
+    <span class="pillar">Music</span>
+    <span class="pillar">Poetry</span>
+    <span class="pillar">Culture</span>
+    <span class="pillar">Heritage</span>
+    <span class="pillar">Legacy</span>
+  </div>
+</section>
+
+<!-- FESTIVAL EXPERIENCES -->
+<section id="experiences" class="sec wide">
+  <div class="exp-inner">
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <span class="eye">What Awaits You</span>
+      <h2 class="sec-title" style="text-align:center">Festival Experiences</h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card anim">
+        <span class="exp-icon">🎵</span>
+        <p class="exp-name">Grand Qawwali Concerts</p>
+        <p class="exp-desc">Powerful, live Qawwali performances anchoring the festival's soul.</p>
+      </div>
+      <div class="exp-card anim">
+        <span class="exp-icon">🎤</span>
+        <p class="exp-name">Live Ghazal Night</p>
+        <p class="exp-desc">An evening of exquisite Urdu poetry set to timeless classical music.</p>
+      </div>
+      <div class="exp-card anim">
+        <span class="exp-icon">📖</span>
+        <p class="exp-name">Shaam-e-Sukhan</p>
+        <p class="exp-desc">A curated poetry mehfil celebrating the art of spoken word.</p>
+      </div>
+      <div class="exp-card anim">
+        <span class="exp-icon">✍️</span>
+        <p class="exp-name">Mushaira & Spoken Word</p>
+        <p class="exp-desc">Emerging and established poets in a grand literary gathering.</p>
+      </div>
+      <div class="exp-card anim">
+        <span class="exp-icon">🕊️</span>
+        <p class="exp-name">Sufi Storytelling</p>
+        <p class="exp-desc">Heritage talks and immersive storytelling from the Sufi tradition.</p>
+      </div>
+      <div class="exp-card anim">
+        <span class="exp-icon">🛍️</span>
+        <p class="exp-name">Cultural Bazaar</p>
+        <p class="exp-desc">Artisanal crafts, Sufi literature, music, and cultural merchandise.</p>
+      </div>
+      <div class="exp-card anim">
+        <span class="exp-icon">🎨</span>
+        <p class="exp-name">Heritage Art Exhibitions</p>
+        <p class="exp-desc">Photography, calligraphy, and visual art celebrating Sufi culture.</p>
+      </div>
+      <div class="exp-card anim">
+        <span class="exp-icon">🍽️</span>
+        <p class="exp-name">Curated Food & Hospitality</p>
+        <p class="exp-desc">A premium food court featuring regional and heritage cuisine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME -->
+<section id="programme" class="sec" style="text-align:center">
+  <span class="eye" style="display:block;text-align:center">Festival Programme</span>
+  <h2 class="sec-title" style="text-align:center">Two Extraordinary Days</h2>
+  <p class="sec-sub" style="margin:0 auto 3rem;text-align:center">Each day is its own world — together, they form a complete Sufi experience.</p>
+  <div class="days-grid">
+    <div class="day-card anim">
+      <span class="day-tag">Day One · 12 October</span>
+      <p class="day-name">Shaam-e-Sukhan</p>
+      <p class="day-sub">An Evening of Words, Poetry & Soul</p>
+      <ul class="ev-list">
+        <li>Grand Mushaira</li>
+        <li>Live Poetry Performances</li>
+        <li>Ghazal Night</li>
+        <li>Sufi Storytelling Sessions</li>
+        <li>Cultural Bazaar</li>
+        <li>Art & Heritage Exhibitions</li>
+      </ul>
+    </div>
+    <div class="day-card anim" style="animation-delay:0.1s">
+      <span class="day-tag">Day Two · 13 October</span>
+      <p class="day-name">Grand Tribute Concert</p>
+      <p class="day-sub">The Night Chandigarh Will Remember</p>
+      <ul class="ev-list">
+        <li>Cultural Performances</li>
+        <li>Emerging Qawwal Showcase</li>
+        <li>Nusrat Tribute Film Screening</li>
+        <li>Live Sufi Performances</li>
+        <li>Mehfil-e-Sahib Special Presentation</li>
+        <li>Grand Qawwali Finale</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:2.5rem;text-align:center">
+    <span style="font-family:'Cinzel Decorative',serif;font-size:2.5rem;color:var(--gold);display:block;line-height:1">4,000+</span>
+    <span style="font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)">Cultural Enthusiasts Expected</span>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="sec wide" style="text-align:center">
+  <div class="roadmap-inner">
+    <span class="eye" style="display:block;text-align:center">A Long-Term Cultural Property</span>
+    <h2 class="sec-title" style="text-align:center;margin-bottom:0.5rem">Festival Roadmap</h2>
+    <p class="sec-sub" style="text-align:center;margin:0 auto 3rem">SAMAA is not a one-time event. It is India's premier Sufi cultural festival — growing every year.</p>
+    <div class="road-grid">
+      <div class="road-step active anim">
+        <span class="road-tag">Inaugural Edition</span>
+        <span class="road-year current">2026</span>
+        <p class="road-title">Nusrat Fateh Ali Khan<br>Tribute Concert</p>
+      </div>
+      <div class="road-step anim" style="animation-delay:0.1s">
+        <span class="road-tag">Second Edition</span>
+        <span class="road-year">2027</span>
+        <p class="road-title">Sufi Legends Festival</p>
+      </div>
+      <div class="road-step anim" style="animation-delay:0.2s">
+        <span class="road-tag">Third Edition</span>
+        <span class="road-year">2028</span>
+        <p class="road-title">International Sufi &<br>World Music Festival</p>
+      </div>
+      <div class="road-step anim" style="animation-delay:0.3s">
+        <span class="road-tag">Fourth Edition</span>
+        <span class="road-year">2029</span>
+        <p class="road-title">Multi-City Cultural<br>Festival Tour</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSORSHIP -->
+<section id="sponsorship" class="sec" style="text-align:center">
+  <span class="eye" style="display:block;text-align:center">Partnerships</span>
+  <h2 class="sec-title" style="text-align:center">Partner With a Cultural Legacy</h2>
+  <p class="sec-sub" style="margin:0 auto 2rem;text-align:center">
+    SAMAA offers rare access to a premium audience deeply passionate about music, culture, heritage, and meaningful experiences.
+  </p>
+  <div class="ben-grid">
+    <div class="ben anim"><span class="ben-dot">◈</span><div><strong>Brand Visibility</strong><p>Prime placement across all festival touchpoints, banners, and communications.</p></div></div>
+    <div class="ben anim"><span class="ben-dot">◈</span><div><strong>On-Ground Activations</strong><p>Direct engagement with 4,000+ passionate cultural enthusiasts.</p></div></div>
+    <div class="ben anim"><span class="ben-dot">◈</span><div><strong>Media Exposure</strong><p>Coverage across print, digital, and broadcast media partners.</p></div></div>
+    <div class="ben anim"><span class="ben-dot">◈</span><div><strong>Digital Promotion</strong><p>Featured in official campaigns, newsletters, and social content.</p></div></div>
+    <div class="ben anim"><span class="ben-dot">◈</span><div><strong>VIP Hospitality</strong><p>Exclusive backstage access and curated VIP hospitality experiences.</p></div></div>
+    <div class="ben anim"><span class="ben-dot">◈</span><div><strong>Lead Generation</strong><p>Targeted engagement with an affluent, culturally invested audience.</p></div></div>
+  </div>
+  <div class="orn">◈</div>
+  <p style="font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem">Partnership Tiers</p>
+  <div class="tier-row">
+    <span class="tier top">Title Sponsor</span>
+    <span class="tier top">Powered By Partner</span>
+    <span class="tier">Co-Sponsor</span>
+    <span class="tier">Associate Sponsor</span>
+    <span class="tier">Exhibition Partner</span>
+  </div>
+  <div style="margin-top:2.2rem">
+    <a href="mailto:partnerships@evoevents.in" class="btn btn-gold">Download Sponsorship Deck</a>
+  </div>
+</section>
+
+<!-- TICKETS / WAITLIST -->
+<section id="tickets" class="sec wide" style="text-align:center">
+  <div style="max-width:820px;margin:0 auto">
+    <span class="eye" style="display:block;text-align:center">Priority Access</span>
+    <h2 class="sec-title" style="text-align:center">Tickets Launch August 2026</h2>
+    <p class="sec-sub" style="text-align:center;margin:0 auto 0.5rem">
+      Join the waitlist today — priority access, artist announcements, exclusive updates, and early-bird offers delivered directly to you.
+    </p>
+    <div class="wl-form" id="wlForm">
+      <div class="row2">
+        <input type="text" placeholder="Full Name" class="fi" id="wl-name">
+        <input type="email" placeholder="Email Address" class="fi" id="wl-email">
+      </div>
+      <div class="row2">
+        <input type="tel" placeholder="Phone Number" class="fi" id="wl-phone">
+        <input type="text" placeholder="City" class="fi" id="wl-city">
+      </div>
+      <button onclick="submitWL()" class="btn btn-gold" style="width:100%;padding:1rem;font-size:0.76rem">
+        Notify Me — Join the SAMAA Waitlist
+      </button>
+      <p class="form-note">Your details are safe. No spam — only SAMAA updates.</p>
+    </div>
+    <div class="form-ok" id="wlOk">✦ &nbsp; You're on the list. Two Days. Infinite Soul. &nbsp; ✦</div>
+    <div class="whatsapp-cta">
+      Also join our &nbsp;<a href="https://wa.me/">WhatsApp Community →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL / HASHTAGS -->
+<section id="social" class="sec" style="text-align:center">
+  <span class="eye" style="display:block;text-align:center">Follow the Journey</span>
+  <h2 class="sec-title" style="text-align:center">Join the Conversation</h2>
+  <div class="hashtag-row">
+    <span class="ht">#SAMAA2026</span>
+    <span class="ht">#FestivalOfDivineMusic</span>
+    <span class="ht">#InfiniteSoul</span>
+    <span class="ht">#MehfilESahib</span>
+    <span class="ht">#NusratTribute2026</span>
+  </div>
+  <div class="orn">◈</div>
+  <p style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem">Upcoming Announcements</p>
+  <div>
+    <span class="partner-box">Media Partners · Coming Soon</span>
+    <span class="partner-box">Artist Lineup · Coming Soon</span>
+    <span class="partner-box">Venue Announcement · Coming Soon</span>
+  </div>
+</section>
+
+<!-- ORGANIZER -->
+<section id="organizer" class="sec" style="background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:none;padding:4rem 5%">
+  <div style="max-width:900px;margin:0 auto;text-align:center">
+    <span class="eye" style="display:block;text-align:center">The Team Behind SAMAA</span>
+    <h2 class="sec-title" style="text-align:center">Presented By</h2>
+    <div class="org-row">
+      <div class="org-item">
+        <div style="width:90px;height:3px;background:var(--gold);margin:0 auto 1.5rem;opacity:0.35"></div>
+        <p class="org-name">Mehfil-e-Sahib</p>
+        <p class="org-role">Custodians of Sufi Heritage</p>
+        <p style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-top:0.5rem">Presenting Organisation</p>
+      </div>
+      <div class="org-item">
+        <img src="data:image/jpeg;base64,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" alt="EvoEvents Studio" class="org-logo">
+        <p class="org-name">EvoEvents Studio</p>
+        <p class="org-role">An Evolisys Private Limited Company</p>
+        <p style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-top:0.5rem">Event Management & Production</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec" style="max-width:800px">
+  <span class="eye" style="display:block;text-align:center">Know Before You Go</span>
+  <h2 class="sec-title" style="text-align:center;margin-bottom:3rem">Frequently Asked</h2>
+  <div class="faq-item"><p class="fq">When is SAMAA 2026?</p><p class="fa">12 – 13 October 2026 — two full evenings of Sufi music and culture.</p></div>
+  <div class="faq-item"><p class="fq">Where is the venue?</p><p class="fa">Chandigarh, India. The exact venue will be announced soon — join the waitlist to be the first to know.</p></div>
+  <div class="faq-item"><p class="fq">When do tickets go on sale?</p><p class="fa">August 2026. Waitlist members get priority access, early-bird pricing, and exclusive pre-sale offers.</p></div>
+  <div class="faq-item"><p class="fq">How can I become a sponsor or media partner?</p><p class="fa">Download the sponsorship deck above or write to partnerships@evoevents.in. We'd love to build something meaningful together.</p></div>
+  <div class="faq-item"><p class="fq">Will SAMAA happen every year?</p><p class="fa">Yes. SAMAA is a long-term cultural property. Each edition features a distinct theme — SAMAA 2026 honours Nusrat Fateh Ali Khan, and the vision continues through 2029 and beyond.</p></div>
+  <div class="faq-item"><p class="fq">Can I volunteer at SAMAA?</p><p class="fa">Absolutely. Volunteer registrations open closer to the festival. Join the WhatsApp community to stay informed.</p></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-samaa">SAMAA</div>
+  <p class="ft-sub">The Festival of Divine Music</p>
+  <p class="ft-date">12 – 13 October 2026 &nbsp;·&nbsp; Chandigarh, India</p>
+  <p style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem">
+    Presented by Mehfil-e-Sahib &nbsp;·&nbsp; Organised by EvoEvents Studio
+  </p>
+  <div class="ft-social">
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="#">YouTube</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">WhatsApp Community</a>
+  </div>
+  <div class="ft-contact">
+    <a href="mailto:partnerships@evoevents.in">partnerships@evoevents.in</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="mailto:info@evoevents.in">info@evoevents.in</a>
+  </div>
+  <div class="ft-legal">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Refund Policy</a>
+    <span style="opacity:0.45">FSSAI Reg. — Pending</span>
+    <span style="opacity:0.45">GST — Pending</span>
+    <span style="opacity:0.45">Company Reg. — Pending</span>
+  </div>
+  <p class="ft-copy">© 2026 EvoEvents Studio, an Evolisys Private Limited Company. All Rights Reserved.</p>
+</footer>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-mob">
+  <a href="#tickets" class="btn btn-gold">Join the SAMAA Waitlist</a>
+</div>
+
+<script>
+// Countdown
+function tick(){
+  const t=new Date('2026-10-12T17:00:00+05:30')-new Date();
+  if(t<=0)return;
+  document.getElementById('cd-d').textContent=String(Math.floor(t/86400000)).padStart(3,'0');
+  document.getElementById('cd-h').textContent=String(Math.floor(t%86400000/3600000)).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(Math.floor(t%3600000/60000)).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(Math.floor(t%60000/1000)).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+// Scroll reveal
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:0.12});
+document.querySelectorAll('.anim').forEach(el=>obs.observe(el));
+setTimeout(()=>{
+  document.querySelectorAll('.exp-card,.day-card,.ben,.road-step,.faq-item').forEach((el,i)=>{
+    el.classList.add('anim');el.style.animationDelay=(i*0.07)+'s';obs.observe(el);
+  });
+},100);
+
+// Waitlist submit
+function submitWL(){
+  const n=document.getElementById('wl-name').value.trim();
+  const e=document.getElementById('wl-email').value.trim();
+  if(!n||!e){alert('Please fill in at least your name and email.');return;}
+  document.getElementById('wlForm').style.display='none';
+  document.getElementById('wlOk').style.display='block';
+}
+</script>
+</body>
+</html>
